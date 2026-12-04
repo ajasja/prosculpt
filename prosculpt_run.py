@@ -12,7 +12,11 @@ import pathlib
 from pathlib import Path
 from omegaconf import open_dict
 from Bio import SeqIO
-from pyrosetta import *
+try:
+    from pyrosetta import *
+    init("-mute all")
+except ImportError:
+    pass
 
 # from plugins.plugin import filter_backbones_after_rfdiff
 from Bio.PDB import PDBParser
